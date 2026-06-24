@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Spin Demo</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at center,#2a2a2a,#050505);
+    color:#fff;
+}
+
+.container{
+    text-align:center;
+    width:100%;
+    max-width:800px;
+}
+
+h1{
+    font-size:3rem;
+    color:#ffd700;
+    text-shadow:0 0 15px #ffcc00;
+    margin-bottom:20px;
+}
+
+.coins{
+    font-size:1.3rem;
+    color:#ffd700;
+    margin-bottom:20px;
+}
+
+.pointer{
+    width:0;
+    height:0;
+    border-left:25px solid transparent;
+    border-right:25px solid transparent;
+    border-top:45px solid #ffd700;
+    margin:0 auto;
+    filter:drop-shadow(0 0 10px gold);
+}
+
+.wheel-wrapper{
+    position:relative;
+    width:min(90vw,500px);
+    margin:auto;
+}
+
+.wheel-img{
+    width:100%;
+    display:block;
+    transition:transform 4s cubic-bezier(.17,.67,.12,.99);
+}
+
+/* Pointer */
+
+.pointer{
+    position:absolute;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:10;
+
+    width:0;
+    height:0;
+
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-top:40px solid gold;
+
+    filter:drop-shadow(0 0 10px gold);
+}
+
+@media(max-width:480px){
+
+    .pointer{
+        border-left:15px solid transparent;
+        border-right:15px solid transparent;
+        border-top:30px solid gold;
+    }
+
+}
+
+button{
+    margin-top:30px;
+    padding:15px 50px;
+    font-size:20px;
+    font-weight:bold;
+    border:none;
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #ffd700,
+        #ff9900
+    );
+
+    color:#5c2600;
+    cursor:pointer;
+
+    box-shadow:
+    0 0 15px gold,
+    0 0 25px orange;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.result{
+    margin-top:25px;
+    font-size:1.4rem;
+    color:#ffd700;
+}
+
+.info{
+    margin-top:10px;
+    color:#bbb;
+}
+  body{
+    background:
+    radial-gradient(circle at center,#222,#050505);
+    overflow-x:hidden;
+}
+
+/* Top Text */
+
+.event-title{
+    color:#ffcc66;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.main-title{
+    font-size:4rem;
+    color:#FFD700;
+
+    text-shadow:
+    0 0 10px #FFD700,
+    0 0 20px #ffb300,
+    0 0 40px #ff9900;
+
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#ddd;
+    margin-bottom:25px;
+}
+
+/* Wheel Glow */
+
+.wheel::before{
+    content:"";
+    position:absolute;
+    inset:-30px;
+    border-radius:50%;
+
+    border:15px solid #ffb366;
+
+    box-shadow:
+    0 0 20px #ff944d,
+    0 0 40px #ff944d,
+    0 0 80px #ff944d;
+}
+
+/* Floating Coins */
+
+.coin{
+    position:fixed;
+    font-size:60px;
+    animation:float 4s infinite ease-in-out;
+    z-index:1;
+}
+
+.coin1{
+    top:150px;
+    left:60px;
+}
+
+.coin2{
+    top:450px;
+    left:100px;
+}
+
+.coin3{
+    top:220px;
+    right:80px;
+}
+
+.coin4{
+    top:500px;
+    right:120px;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+/* Step Boxes */
+
+.steps{
+    margin-top:70px;
+
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.step-box{
+    width:170px;
+
+    padding:20px;
+
+    background:#111;
+    border:2px solid #444;
+
+    transition:.3s;
+}
+
+.step-box:hover{
+    border-color:#FFD700;
+    transform:translateY(-8px);
+}
+
+.step-box h3{
+    color:#FFD700;
+    margin-bottom:10px;
+}
+
+.step-box p{
+    color:#ddd;
+}
+
+  /* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+.container{
+    padding:20px;
+}
+
+.wheel{
+    width:min(70vw,420px);
+    height:min(70vw,420px);
+}
+
+.wheel::after{
+    width:min(26vw,130px);
+    height:min(26vw,130px);
+    font-size:clamp(16px,4vw,30px);
+}
+
+.main-title{
+    font-size:clamp(2rem,8vw,4rem);
+}
+
+.event-title{
+    font-size:clamp(1rem,3vw,1.3rem);
+}
+
+.subtitle{
+    font-size:clamp(.9rem,2.5vw,1.1rem);
+}
+
+.coins{
+    font-size:clamp(1rem,3vw,1.3rem);
+}
+
+
+
+/* Tablet */
+@media (max-width:768px){
+
+    .steps{
+        gap:15px;
+    }
+
+    .step-box{
+        width:45%;
+    }
+
+    .coin{
+        font-size:40px;
+    }
+}
+
+/* Mobile */
+@media (max-width:480px){
+
+    .pointer{
+        border-left:15px solid transparent;
+        border-right:15px solid transparent;
+        border-top:30px solid #ffd700;
+    }
+
+    button{
+        width:100%;
+        max-width:280px;
+        padding:12px 20px;
+        font-size:16px;
+    }
+
+    .step-box{
+        width:100%;
+    }
+
+    .coin{
+        font-size:30px;
+    }
+
+    .coin1,
+    .coin2,
+    .coin3,
+    .coin4{
+        display:none;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Coins -->
+<div class="coin coin1">🪙</div>
+<div class="coin coin2">🪙</div>
+<div class="coin coin3">🪙</div>
+<div class="coin coin4">🪙</div>
+
+<div class="container">
+
+    <h3 class="event-title">15th Anniversary Event</h3>
+
+    <h1 class="main-title">
+        LUCKY SPIN GAME
+    </h1>
+
+    <p class="subtitle">
+        Test Your Luck And Win Amazing Rewards
+    </p>
+
+    <div class="coins">
+        Coins: <span id="coins">5000</span>
+    </div>
+
+    <div class="pointer"></div>
+
+ 
+<div class="wheel-wrapper">
+
+    <div class="pointer"></div>
+
+    <img src="000.png" id="wheel" class="wheel-img" alt="Lucky Wheel">
+
+</div>
+
+    <button onclick="spinWheel()">
+        SPIN NOW
+    </button>
+
+    <div class="result" id="result">
+        Try Your Luck!
+    </div>
+
+    <div class="info">
+        Every spin costs 100 coins
+    </div>
+
+    <!-- Steps Section -->
+
+    <div class="steps">
+
+        <div class="step-box">
+            <h3>Step 1</h3>
+            <p>Collect Coins</p>
+        </div>
+
+        <div class="step-box">
+            <h3>Step 2</h3>
+            <p>Spin The Wheel</p>
+        </div>
+
+        <div class="step-box">
+            <h3>Step 3</h3>
+            <p>Win Rewards</p>
+        </div>
+
+        <div class="step-box">
+            <h3>Step 4</h3>
+            <p>Claim Prize</p>
+        </div>
+
+    </div>
+
+</div>
+  
+
+<script>
+
+let coins = 5000;
+
+const wheel = document.getElementById("wheel");
+const resultBox = document.getElementById("result");
+const coinBox = document.getElementById("coins");
+
+let currentRotation = 0;
+
+/* Prize Sequence */
+
+const rewards = [
+
+    // CASE I
+    { prize: 200, angle: 15 },
+    { prize: 150, angle: 45 },
+    { prize: 250, angle: 75 },
+    { prize: 50, angle: 105 },
+    { prize: 350, angle: 135 },
+
+    { prize: -50, angle: 165 },
+    { prize: -100, angle: 195 },
+    { prize: 0, angle: 225 },
+    { prize: -20, angle: 255 },
+    { prize: -80, angle: 285 },
+
+    // CASE II
+    { prize: 150, angle: 15 },
+    { prize: 50, angle: 45 },
+    { prize: 700, angle: 75 },
+
+    { prize: -20, angle: 165 },
+    { prize: -10, angle: 195 },
+    { prize: -5, angle: 225 },
+    { prize: -165, angle: 255 }
+
+];
+
+let spinIndex = 0;
+
+function spinWheel() {
+
+    if (coins < 100) {
+
+        resultBox.innerHTML =
+            "❌ Not enough coins!";
+
+        return;
+    }
+
+    // Spin Cost
+    coins -= 100;
+    coinBox.textContent = coins;
+
+    // Current Prize
+    const reward = rewards[spinIndex];
+
+    // Next prize in sequence
+    spinIndex++;
+
+    if (spinIndex >= rewards.length) {
+        spinIndex = 0;
+    }
+
+    // Spin animation
+    currentRotation += 360 * 5;
+    currentRotation += (360 - reward.angle);
+
+    wheel.style.transform =
+        `rotate(${currentRotation}deg)`;
+
+    setTimeout(() => {
+
+        coins += reward.prize;
+
+        coinBox.textContent = coins;
+
+        if (reward.prize > 0) {
+
+            resultBox.innerHTML =
+                `🎉 You Won <br><b>${reward.prize} Coins</b>`;
+
+        } else if (reward.prize === 0) {
+
+            resultBox.innerHTML =
+                `😢 No Reward`;
+
+        } else {
+
+            resultBox.innerHTML =
+                `💔 You Lost <br><b>${Math.abs(reward.prize)} Coins</b>`;
+        }
+
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
